@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">QMS architecture</title><desc id="d">React pages call a Laravel modular monolith. Tenancy and access checks run first, then eight domain modules, with notifications and audit shared, over PostgreSQL, Redis and evidence storage.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6780"/></marker></defs>
+<rect x="1" y="1" width="1198" height="848" rx="16" fill="#FFF" stroke="#C9D1E0"/>
+<text x="30" y="82" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Client</text>
+<text x="30" y="232" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Access</text>
+<text x="30" y="440" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Domain</text>
+<text x="30" y="640" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Shared</text>
+<text x="30" y="780" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Data</text>
+<rect x="130" y="40" width="1040" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="650.0" y="74.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">React 19 + TypeScript</text>
+<text x="650.0" y="95.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Inertia pages: public site, Platform Console, organization workspaces</text>
+<path d="M650 116V187" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="110" y="140" width="1078" height="555" rx="14" fill="none" stroke="#F36F16" stroke-width="1.5" stroke-dasharray="4 5"/><text x="130" y="166" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Laravel 12 modular monolith</text>
+<rect x="130" y="190" width="1040" height="76" rx="10" fill="#1B294B" stroke="#1B294B" stroke-width="1.5"/>
+<text x="650.0" y="224.0" font-size="17" fill="#FFF" font-weight="600" text-anchor="middle">Tenancy + Access</text>
+<text x="650.0" y="245.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">Subdomain identification · two isolated guards · policies · role × department</text>
+<path d="M650 266V317" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="130" y="320" width="245" height="90" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="252.5" y="361.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Structure</text>
+<text x="252.5" y="382.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">ISO tree, schedules</text>
+<rect x="395" y="320" width="245" height="90" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="517.5" y="361.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Forms</text>
+<text x="517.5" y="382.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Dynamic fields, records</text>
+<rect x="660" y="320" width="245" height="90" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="782.5" y="361.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Formula</text>
+<text x="782.5" y="382.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Parser, evaluator</text>
+<rect x="925" y="320" width="245" height="90" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="1047.5" y="361.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Analytics</text>
+<text x="1047.5" y="382.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Widgets, dashboards</text>
+<rect x="130" y="430" width="245" height="90" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="252.5" y="471.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Findings</text>
+<text x="252.5" y="492.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">CAPA, consultation</text>
+<rect x="395" y="430" width="245" height="90" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="517.5" y="471.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Evidence</text>
+<text x="517.5" y="492.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Files, signed URLs</text>
+<rect x="660" y="430" width="245" height="90" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="782.5" y="471.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Reports</text>
+<text x="782.5" y="492.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">PDF and CSV</text>
+<rect x="925" y="430" width="245" height="90" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="1047.5" y="471.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">SetupWizard</text>
+<text x="1047.5" y="492.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Six-step activation</text>
+<path d="M650 520V587" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="130" y="590" width="510" height="80" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="385.0" y="626.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Notifications</text>
+<text x="385.0" y="647.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Tasks, reminders and in-app alerts, from domain events</text>
+<rect x="660" y="590" width="510" height="80" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="915.0" y="626.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Audit</text>
+<text x="915.0" y="647.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Append-only trail, enforced by a database trigger</text>
+<path d="M300 670V737" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M650 670V737" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M1000 670V737" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="130" y="740" width="330" height="80" rx="10" fill="#1B294B" stroke="#1B294B" stroke-width="1.5"/>
+<text x="295.0" y="776.0" font-size="17" fill="#FFF" font-weight="600" text-anchor="middle">PostgreSQL</text>
+<text x="295.0" y="797.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">One schema per organization</text>
+<rect x="485" y="740" width="330" height="80" rx="10" fill="#1B294B" stroke="#1B294B" stroke-width="1.5"/>
+<text x="650.0" y="776.0" font-size="17" fill="#FFF" font-weight="600" text-anchor="middle">Redis</text>
+<text x="650.0" y="797.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">Cache · sessions · queue</text>
+<rect x="840" y="740" width="330" height="80" rx="10" fill="#1B294B" stroke="#1B294B" stroke-width="1.5"/>
+<text x="1005.0" y="776.0" font-size="17" fill="#FFF" font-weight="600" text-anchor="middle">Evidence storage</text>
+<text x="1005.0" y="797.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">Private disk or signed file service</text>
+</svg>

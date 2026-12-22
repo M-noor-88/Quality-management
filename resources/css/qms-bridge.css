@@ -1,0 +1,682 @@
+/* =============================================================
+   QMS — BRIDGE
+   Everything the mockups' design system needs to run inside this app, and
+   nothing that belongs to the design system itself. Four jobs:
+
+     1. The `qms` brand palette (the default) + the swatches design-system.css
+        is missing.
+     2. Font wiring — the design declares font families this project doesn't
+        ship under those exact names.
+     3. `@theme inline` — maps every design token onto the Tailwind token the
+        ~110 not-yet-converted components already consume, so the app keeps
+        rendering during a page-by-page migration.
+     4. Accessibility patches to the design system.
+
+   This file is UNLAYERED on purpose; the design sheets are imported into
+   `layer(components)`. Unlayered declarations win, so every patch below
+   overrides the design system without a specificity war, while Tailwind
+   utilities still win over design classes (normal Tailwind semantics).
+   ============================================================= */
+
+/* =============================================================
+   1) THE QMS PALETTE — the default, and the brand of record
+   -------------------------------------------------------------
+   `--primary` and `--accent` are the app's existing `--primary: 222 47% 20%`
+   and `--brand: 24 90% 52%` converted to hex. The brand does not change here;
+   the design language does.
+
+   The `:not([data-palette])` guard is load-bearing. A bare `:root` block would
+   have the same specificity as `[data-palette="sky"]` and come later in source
+   order, so it would silently override all fourteen shipped palettes. With the
+   guard it is a true pre-hydration fallback and nothing more.
+   ============================================================= */
+:root:not([data-palette]),
+[data-palette='qms'] {
+  --bg: #eff2f7;
+  --bg-2: #e2e8f1;
+  --bg-3: #cbd6e6;
+  --ink: #0f1729;
+  --ink-soft: #2b3b58;
+  /* Design value was #667891 (4.01:1 on --bg). Darkened to clear WCAG AA 4.5:1
+     for secondary text — --muted carries .page-subtitle, .field-hint, .kpi-label
+     and .uemail, all real copy. Now 4.60:1 on --bg, 5.16:1 on --card. */
+  --muted: #5f6e88;
+  --primary: #1b294b;
+  --primary-hover: #101c36;
+  --primary-soft: #d8dfec;
+  --accent: #f36f16;
+  --accent-soft: #fde3cd;
+  --line: #bcc7d8;
+  --line-soft: #d5dde8;
+  --card: #ffffff;
+}
+
+/* design-system.css ships swatches for 11 of its palettes; these four have a
+   palette but no swatch, and the switcher offers all fifteen. */
+.theme-swatch.qms {
+  background: linear-gradient(135deg, #1b294b 50%, #f36f16 50%);
+}
+.theme-swatch.purple {
+  background: linear-gradient(135deg, #5b21b6 50%, #d4a373 50%);
+}
+.theme-swatch.teal {
+  background: linear-gradient(135deg, #0f766e 50%, #ea580c 50%);
+}
+.theme-swatch.burgundy {
+  background: linear-gradient(135deg, #7c2d2d 50%, #b8860b 50%);
+}
+
+/* =============================================================
+   2) FONTS
+   -------------------------------------------------------------
+   The mockups are Arabic and ask for 'IBM Plex Sans Arabic' + 'Readex Pro'.
+   QMS's product UI is English (Anchor D2), so the body face becomes the Latin
+   sibling from the same superfamily — same typographic voice, correct script.
+   Readex Pro covers Latin natively and stays as the display/numeral face.
+
+   The names must match what @fontsource actually registers, which is not what
+   the design file assumes: the variable packages append " Variable".
+   ============================================================= */
+:root {
+  --font-body: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Readex Pro Variable', 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Chart series. The design system has no chart tokens — charts are an app
+     concern. The first two follow the palette so ApexCharts re-themes for free;
+     the rest are fixed categoricals (a series colour must not change meaning
+     when the palette does). Consumed by lib/chart.ts at runtime. */
+  --chart-1: var(--accent);
+  --chart-2: var(--primary);
+  --chart-3: #10b981;
+  --chart-4: #7c3aed;
+  --chart-5: #0e7490;
+  --chart-6: #dc2626;
+}
+
+/* =============================================================
+   3) TAILWIND BRIDGE
+   -------------------------------------------------------------
+   Every Tailwind token the app already uses, re-pointed at a design token.
+   This is what lets an unconverted page keep rendering — `bg-card`,
+   `text-muted-foreground`, `border-border` and friends now resolve through the
+   palette, so unconverted pages re-theme with the switcher too.
+   ============================================================= */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--card);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--ink);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--card);
+  --color-brand: var(--accent);
+  --color-brand-foreground: var(--ink);
+  --color-secondary: var(--bg-2);
+  --color-secondary-foreground: var(--ink-soft);
+  --color-muted: var(--bg-2);
+  --color-muted-foreground: var(--muted);
+  /* Tailwind/shadcn `accent` is the hover SURFACE, not the brand colour — the
+     design system's `--accent` is the orange itself. Map the surface to the
+     orange tint and the brand to `--color-brand` above. */
+  --color-accent: var(--accent-soft);
+  --color-accent-foreground: var(--ink);
+
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #ffffff;
+  --color-success: var(--ok);
+  --color-success-foreground: #ffffff;
+  --color-warning: var(--warn);
+  --color-warning-foreground: var(--ink);
+  --color-info: var(--info);
+  --color-info-foreground: #ffffff;
+
+  --color-border: var(--line-soft);
+  --color-input: var(--line);
+  --color-ring: var(--primary);
+
+  /* The single biggest identity change: the rail is now a LIGHT surface. */
+  --color-sidebar: var(--card);
+  --color-sidebar-foreground: var(--ink-soft);
+  --color-sidebar-primary: var(--accent);
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: var(--bg-2);
+  --color-sidebar-accent-foreground: var(--ink);
+  --color-sidebar-border: var(--line-soft);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+/* Tailwind v4 defaults `border-color` to currentColor; the app's components
+   assume a bare `border` picks up the theme border. */
+* {
+  border-color: var(--line-soft);
+}
+
+/* =============================================================
+   4) ACCESSIBILITY PATCHES TO THE DESIGN SYSTEM
+   ============================================================= */
+
+/* The design puts white on `--accent` for the header's unread badge — 2.96:1
+   with the QMS orange, below the 4.5:1 a badge digit needs. `--danger` is the
+   conventional colour for an unread count anyway, and clears at 4.83:1. */
+.icon-btn .nbadge {
+  background: var(--danger);
+}
+
+/* A 2px outline alone can vanish against a filled surface (an active nav item,
+   a primary button). Pair it with a soft ring so focus is unmistakable on both
+   light and filled backgrounds. */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+/* The mockups build the palette grid from `<div class="theme-cell">`, which is
+   mouse-only. The React switcher uses real buttons; strip the UA button styling
+   so they still look like the mockup's cells. */
+button.theme-cell {
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  width: 100%;
+}
+/* The mockup's swatch is a <div>; inside a <button> the only valid content is
+   phrasing, so it becomes a <span> and needs the box behaviour restored. */
+.theme-swatch {
+  display: block;
+}
+
+/* Same problem, same fix: a `.list-link` row that opens a detail panel rather than navigating
+   is a real <button> (the mockup uses a `<div onclick>`, which no keyboard can reach). Strip
+   the UA button styling so it still reads as the design's row. */
+button.list-link {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+}
+button.list-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+/* Its inner blocks become spans for the same reason; `.sq-ic` and `.lr-main` are flex items and
+   blockify themselves, but the two title lines do not. */
+button.list-link .lr-title,
+button.list-link .lr-sub {
+  display: block;
+}
+
+/* `.cell-avatar` sets `color: #fff` but never a background — the design file leaves it to the
+   page, so every table has been passing an inline `style={{background}}` and any that forgets
+   renders white initials on nothing. Give it the brand fill by default; a page that wants a
+   different one can still override inline. */
+.cell-avatar {
+  background: var(--primary);
+}
+
+/* The Console's footer identity card is now the trigger for the account menu, so it is a real
+   <button> where the design has a <div>. Same fix as `.list-link` above. */
+button.user-card {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  border: 0;
+  background: none;
+  appearance: none;
+}
+button.user-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+/* `.user-info-text` is a flex item and blockifies itself; its two lines do not. */
+button.user-card .uname,
+button.user-card .uemail {
+  display: block;
+}
+
+/* The account menu rides on the shared `DropdownMenuContent`, which ships its own Tailwind
+   utilities for the popover shell (`bg-popover`, `border`, `rounded-md`, `p-1`, `shadow-md`).
+   Utilities beat the components layer, so a `.user-menu` rule living in qms-console.css would
+   lose. It belongs here instead — the bridge is unlayered, so it wins. */
+.user-menu {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-pop);
+  padding: 6px;
+  min-width: 232px;
+  z-index: 60;
+}
+
+/* The design anchors the palette panel to one fixed edge, which only works where the
+   mockup happened to put the switcher. It sits at the inline-END of the app header but at
+   the inline-START of the standalone sign-in topbar, so a fixed anchor pushes the panel
+   off-screen in one of the two. `ThemeSwitcher` measures the room available and picks the
+   edge that fits; `max-width` is the last-resort guard on a viewport narrower than the
+   panel itself. */
+.theme-dropdown.align-start {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+.theme-dropdown.align-end {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+.theme-dropdown {
+  max-width: calc(100vw - 24px);
+}
+
+/* `.toggle-switch input { display: none }` removes the checkbox from the tab
+   order entirely — the control becomes unreachable by keyboard. Hide it
+   visually instead and surface focus on the track. */
+.toggle-switch input {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.toggle-switch input:focus-visible + .ts-track {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+/* `<label>` only accepts phrasing content, so `ToggleRow`'s inner blocks are spans;
+   restore the box behaviour the design assumes from its <div>s. */
+.toggle-row {
+  cursor: pointer;
+}
+.toggle-switch,
+.toggle-row-text,
+.toggle-row-text .lbl,
+.toggle-row-text .desc {
+  display: block;
+}
+
+/* The design sheet gives `.form-input` and `.form-select` an error border but forgets the
+   textarea, so an invalid recommendation or suspension reason looked valid. */
+.form-textarea.error {
+  border-color: var(--danger);
+}
+
+/* Same gap for the bare input inside a `.copy-field` (the subdomain field on onboarding). */
+.copy-field input.error {
+  border-color: var(--danger);
+}
+
+/* `.row-menu-btn` is invisible until the row is hovered, which leaves a keyboard user tabbing
+   into a control they cannot see — and on the consultant roster it is the only way to activate
+   or deactivate an account. Reveal it on focus too. */
+.data-table tbody tr:focus-within .row-menu-btn {
+  opacity: 1;
+}
+
+/* Momentum scrolling for the table wrapper on touch. */
+.table-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* The mockups navigate a table row with a click handler on the whole `<tr>`, which no
+   keyboard can reach. Converted tables put a real link in the first cell instead — but
+   `.cell-name` was written for a `<div>`, so its anchor form needs the block box back (the
+   ellipsis depends on it), the ink colour, and no UA underline. */
+a.cell-name {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+a.cell-name:hover {
+  color: var(--primary);
+}
+
+/* An inline link inside a hint line or a callout has no design class of its own; keep it in
+   the palette rather than letting the UA paint it. A `.note` already carries its own status
+   colour, so the link inherits it and leans on weight + underline instead. */
+.field-hint a {
+  color: var(--primary);
+}
+/* Same for the second line of a table cell: mockup 25 deep-links a task back to the finding that
+   generated it, styled inline. Give it a class-level rule instead of repeating the style. */
+.cell-role a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+.cell-role a:hover {
+  text-decoration: underline;
+}
+.note a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* The design's sortable column header is a `<th>` with a click handler — mouse-only, and it
+   announces nothing about the current sort. The converted tables put a real button inside the
+   header and carry `aria-sort` on the cell; strip the UA button styling so the header still
+   looks exactly like the mockup's. */
+.data-table thead th.sortable > button {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-transform: inherit;
+}
+.data-table thead th.sortable > button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.data-table thead th.sortable > button svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* The design sheet scopes `.lr-main` / `.lr-title` / `.lr-sub` / `.lr-meta` to `.list-row`,
+   but mockup 02's "needs attention" card builds the same rows as `.list-link` — so in the
+   mockup itself those children fall back to inherited type and `.lr-main` never gets
+   `flex: 1`, which is what pushes the trailing pill to the end of the row. Extend the
+   selectors rather than editing the ported sheet. */
+.list-link .lr-main {
+  flex: 1;
+  min-width: 0;
+}
+.list-link .lr-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.list-link .lr-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.list-link .lr-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  direction: ltr;
+  white-space: nowrap;
+}
+
+/* The ⌘K box is what pushes `.header-actions` to the end of the header; a page that
+   owns no search needs an explicit spacer in its place. */
+.header-spacer {
+  flex: 1;
+}
+
+/* `RevealList` — a feed that shows its newest few and reveals the rest in place. The design
+   system has no bounded scroll region, and one is the point here: past the initial slice the
+   list must scroll rather than grow the page. `overscroll-behavior` stops a flick inside the
+   region from carrying on into the page behind it. */
+.reveal-scroll {
+  max-height: var(--reveal-max, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for the scrollbar so a row never sits underneath it. */
+  padding-inline-end: 6px;
+}
+.reveal-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* A `.tabs` group and a view switch sharing one line above a panel. `.tabs` carries its own
+   18px bottom margin, so the row takes that over (the group is passed `mb-0`) — otherwise the
+   two controls sit on different baselines. */
+.tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+/* `.cell-name` truncates to one line, which is right for a name or a code. A generated task
+   title is a sentence, and truncating it hides the part that says which finding it belongs to —
+   so its column would have to grow until the table scrolled sideways. `.wrap` lets it use two
+   lines instead, which is what keeps a dense table inside its column. */
+.data-table .cell-name.wrap {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* The design's reduced-motion guard zeroes durations but leaves delays and
+   infinite iteration counts intact, so a delayed or looping animation still
+   runs. Complete it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =============================================================
+   5) PAGE-LOCAL COMPONENTS THE MOCKUPS DEFINE INLINE
+   -------------------------------------------------------------
+   A few components exist only in one mockup's own <style> block, after the two
+   shared sheets — so they are not in design-system.css or qms-extras.css even
+   though more than one page needs them. Ported here verbatim (they carry no
+   physical left/right, so the LTR port is a no-op) rather than editing a design
+   sheet the port script owns.
+   ============================================================= */
+
+/* The richer radio card — icon + title + description (mockups 04, 18, 19). The
+   plain `.rc-dot` variant in design-system.css stays exactly as it is; this one
+   opts in with `.rc-rich`.
+   Two deliberate differences from the mockup. It re-declares `.radio-card` as a
+   bare block: the mockup's page-local override changes only `display`, so the
+   base card's own padding, background and 1.5px border survive *around*
+   `.rc-body`'s border — a visible double frame. And the real <input> is
+   visually hidden rather than `opacity: 0` alone, so the group keeps native
+   arrow-key behaviour and announces itself correctly. */
+.radio-card.rc-rich {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.radio-card.rc-rich > input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.radio-card.rc-rich > input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.radio-card .rc-body {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--card);
+  transition: all 0.22s ease;
+}
+.radio-card:hover .rc-body {
+  border-color: var(--line);
+  transform: translateY(-1px);
+}
+.radio-card.selected .rc-body {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.radio-card.rc-rich > input:focus-visible + .rc-body {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.rc-ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+.rc-ic svg {
+  width: 16px;
+  height: 16px;
+}
+.radio-card.selected .rc-ic {
+  background: var(--primary);
+  color: var(--card);
+}
+/* `<label>` only accepts phrasing content, so the card's inner blocks are spans — restore the
+   box behaviour the design assumes from its <div>s (same fix as `.toggle-row`). */
+.rc-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rc-desc {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* The audit-log change line (mockups 11 and 35) — a mono `key → value` row inside a table
+   cell. Also page-local in the mockups; ported unchanged. */
+.chg {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  direction: ltr;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.chg .k {
+  color: var(--muted);
+  font-weight: 700;
+  min-width: 92px;
+}
+.chg .o {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.chg .n {
+  color: var(--ink);
+  font-weight: 700;
+}
+.chg .ar {
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* =============================================================
+   6) THIRD-PARTY CHROME
+   -------------------------------------------------------------
+   react-grid-layout (dashboard builder). Its base CSS is imported inside the
+   lazy DashboardCanvas so it stays off the initial route; these overrides just
+   re-point the chrome at design tokens.
+   ============================================================= */
+.react-grid-item.react-grid-placeholder {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px dashed var(--accent);
+  border-radius: var(--r-lg);
+  opacity: 1;
+}
+
+.react-grid-item > .react-resizable-handle {
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.react-grid-item:hover > .react-resizable-handle,
+.react-grid-item.react-draggable-dragging > .react-resizable-handle {
+  opacity: 1;
+}
+.react-resizable-handle::after {
+  border-right-color: var(--muted);
+  border-bottom-color: var(--muted);
+}
+
+.dashboard-canvas--interacting {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-radius: var(--r-lg);
+}
+
+/* System health's "Refresh now" is a real <button> wearing `.type-tag`, which the design sheet
+   only ever renders as a <span>. Same fix as `button.list-link` above: strip the UA button box so
+   it still reads as the design's chip, and give it the affordance and disabled state a span has
+   no need for. */
+button.type-tag {
+  border: none;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  appearance: none;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+button.type-tag:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+button.type-tag:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+button.type-tag:disabled {
+  cursor: default;
+  opacity: 0.6;
+}

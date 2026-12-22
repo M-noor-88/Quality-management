@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Multi-tenancy: one schema per organization</title><desc id="d">Requests on the central domain use the public schema. Requests on a tenant subdomain pass identification, a search_path switch, an active check and a guard, and only ever see that organization schema.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6780"/></marker></defs>
+<rect x="1" y="1" width="1198" height="798" rx="16" fill="#FFF" stroke="#C9D1E0"/>
+<rect x="40" y="40" width="320" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="200.0" y="74.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">admin.qms.example</text>
+<text x="200.0" y="95.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Platform Console · consulting staff</text>
+<rect x="400" y="40" width="370" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="585.0" y="74.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">acme.qms.example</text>
+<text x="585.0" y="95.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Workspace of organization A</text>
+<rect x="790" y="40" width="370" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="975.0" y="74.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">globex.qms.example</text>
+<text x="975.0" y="95.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Workspace of organization B</text>
+<rect x="40" y="165" width="320" height="330" rx="14" fill="none" stroke="#F36F16" stroke-width="1.5" stroke-dasharray="4 5"/><text x="60" y="191" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Central routes</text>
+<rect x="60" y="210" width="280" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="200.0" y="244.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">platform guard</text>
+<text x="200.0" y="265.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">platform_users</text>
+<rect x="60" y="390" width="280" height="76" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="200.0" y="424.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Platform Console</text>
+<text x="200.0" y="445.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Onboarding · coverage · audit</text>
+<path d="M200 116V207" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M200 286V387" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="400" y="165" width="760" height="330" rx="14" fill="none" stroke="#F36F16" stroke-width="1.5" stroke-dasharray="4 5"/><text x="420" y="191" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Tenant routes, in order</text>
+<rect x="420" y="210" width="340" height="76" rx="10" fill="#FFF3EA" stroke="#F36F16" stroke-width="1.5"/>
+<text x="590.0" y="244.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">1 · Identify by subdomain</text>
+<text x="590.0" y="265.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Unknown subdomain: 404</text>
+<rect x="800" y="210" width="340" height="76" rx="10" fill="#FFF3EA" stroke="#F36F16" stroke-width="1.5"/>
+<text x="970.0" y="244.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">2 · Switch search_path</text>
+<text x="970.0" y="265.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Database, cache and queue context</text>
+<rect x="800" y="390" width="340" height="76" rx="10" fill="#FFF3EA" stroke="#F36F16" stroke-width="1.5"/>
+<text x="970.0" y="424.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">3 · Is the tenant active?</text>
+<text x="970.0" y="445.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Suspended or archived: 403</text>
+<rect x="420" y="390" width="340" height="76" rx="10" fill="#FFF3EA" stroke="#F36F16" stroke-width="1.5"/>
+<text x="590.0" y="424.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">4 · web guard + RBAC</text>
+<text x="590.0" y="445.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Role permission × department</text>
+<path d="M590 116V207" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M975 116V160H680V207" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M760 248H797" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M970 286V387" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M800 428H763" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="40" y="545" width="1120" height="215" rx="14" fill="none" stroke="#F36F16" stroke-width="1.5" stroke-dasharray="4 5"/><text x="60" y="571" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">PostgreSQL</text>
+<rect x="60" y="590" width="280" height="140" rx="10" fill="#1B294B" stroke="#1B294B" stroke-width="1.5"/>
+<text x="200.0" y="636.0" font-size="17" fill="#FFF" font-weight="600" text-anchor="middle">schema: public</text>
+<text x="200.0" y="657.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">tenants · domains</text>
+<text x="200.0" y="676.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">platform_users · standards</text>
+<text x="200.0" y="695.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">platform_metrics · leads</text>
+<rect x="420" y="590" width="340" height="140" rx="10" fill="#1B294B" stroke="#1B294B" stroke-width="1.5"/>
+<text x="590.0" y="636.0" font-size="17" fill="#FFF" font-weight="600" text-anchor="middle">schema: tenant_acme</text>
+<text x="590.0" y="657.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">users · roles · departments</text>
+<text x="590.0" y="676.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">activities · records · findings</text>
+<text x="590.0" y="695.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">evidence · activity_log</text>
+<rect x="800" y="590" width="340" height="140" rx="10" fill="#1B294B" stroke="#1B294B" stroke-width="1.5"/>
+<text x="970.0" y="636.0" font-size="17" fill="#FFF" font-weight="600" text-anchor="middle">schema: tenant_globex</text>
+<text x="970.0" y="657.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">users · roles · departments</text>
+<text x="970.0" y="676.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">activities · records · findings</text>
+<text x="970.0" y="695.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">evidence · activity_log</text>
+<path d="M200 466V587" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M590 466V587" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M680 466V520H970V587" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M420 680H343" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="5 5"/>
+<text x="381" y="668" font-size="13" fill="#5B6780" font-weight="400" text-anchor="middle">rollup</text>
+</svg>

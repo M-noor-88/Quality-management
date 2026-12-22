@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-labelledby="t d" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">The compliance loop</title><desc id="d">Structure, fields, records, formulas and dashboards measure the system. A finding then moves from open to in progress, pending verification and closed, and can be reopened.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6780"/></marker></defs>
+<rect x="1" y="1" width="1198" height="458" rx="16" fill="#FFF" stroke="#C9D1E0"/>
+<rect x="30" y="65" width="212" height="96" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="136.0" y="99.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Structure</text>
+<text x="136.0" y="120.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Standard, department,</text>
+<text x="136.0" y="139.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">process, activity</text>
+<path d="M242 113H259" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="262" y="65" width="212" height="96" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="368.0" y="99.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Fields</text>
+<text x="368.0" y="120.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Seven types, defined</text>
+<text x="368.0" y="139.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">by the admin</text>
+<path d="M474 113H491" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="494" y="65" width="212" height="96" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="600.0" y="99.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Records</text>
+<text x="600.0" y="120.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Entered on schedule,</text>
+<text x="600.0" y="139.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">with evidence</text>
+<path d="M706 113H723" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="726" y="65" width="212" height="96" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="832.0" y="99.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Formulas</text>
+<text x="832.0" y="120.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">KPIs calculated</text>
+<text x="832.0" y="139.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">per period</text>
+<path d="M938 113H955" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="958" y="65" width="212" height="96" rx="10" fill="#F5F7FB" stroke="#C9D1E0" stroke-width="1.5"/>
+<text x="1064.0" y="99.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Dashboards</text>
+<text x="1064.0" y="120.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Company down</text>
+<text x="1064.0" y="139.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">to activity</text>
+<text x="30" y="42" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Measure</text>
+<text x="30" y="252" font-size="14" fill="#B4500B" font-weight="600" text-anchor="start">Correct</text>
+<path d="M600 161V210H145V272" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="30" y="275" width="261" height="86" rx="10" fill="#FFF3EA" stroke="#F36F16" stroke-width="1.5"/>
+<text x="160.5" y="314.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Open</text>
+<text x="160.5" y="335.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Finding raised</text>
+<path d="M291 318H320" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="323" y="275" width="261" height="86" rx="10" fill="#FFF3EA" stroke="#F36F16" stroke-width="1.5"/>
+<text x="453.5" y="314.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">In progress</text>
+<text x="453.5" y="335.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Corrective action assigned</text>
+<path d="M584 318H613" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="616" y="275" width="261" height="86" rx="10" fill="#FFF3EA" stroke="#F36F16" stroke-width="1.5"/>
+<text x="746.5" y="314.0" font-size="17" fill="#1B294B" font-weight="600" text-anchor="middle">Pending verification</text>
+<text x="746.5" y="335.0" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Action implemented</text>
+<path d="M877 318H906" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="909" y="275" width="261" height="86" rx="10" fill="#1B294B" stroke="#1B294B" stroke-width="1.5"/>
+<text x="1039.5" y="314.0" font-size="17" fill="#FFF" font-weight="600" text-anchor="middle">Closed</text>
+<text x="1039.5" y="335.0" font-size="14" fill="#D5DCEA" font-weight="400" text-anchor="middle">Approved, with evidence</text>
+<path d="M1040 361V410H453V364" fill="none" stroke="#5B6780" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#a)" stroke-dasharray="5 5"/>
+<text x="746" y="432" font-size="14" fill="#5B6780" font-weight="400" text-anchor="middle">Reopened when the fix did not hold</text>
+</svg>

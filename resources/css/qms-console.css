@@ -1,0 +1,1898 @@
+/* =============================================================
+   QMS — PLATFORM CONSOLE
+   Components that exist only in the Console: the work queue, the
+   trend cards, the portfolio status bar, the health table and the
+   onboarding pipeline.
+
+   Every colour here is a design token. There are no new palette
+   variables — a rebrand stays 14 declarations in one block, and
+   every one of the 15 palettes gets these components for free.
+
+   Imported into layer(components) alongside the design sheets, so
+   Tailwind utilities still win on a `className="queue-card mb-0"`.
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1) WORK QUEUE
+   What needs a human today, above everything else on the page.
+   Entries only exist when their count is non-zero, so the strip
+   is absent — not empty — on a clear portfolio.
+   ------------------------------------------------------------- */
+.queue {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.queue-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-md);
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--t-fast);
+    /* The tone lives on one edge, so a row of six reads as one object with
+       varying urgency rather than six differently coloured cards. */
+    border-inline-start: 3px solid var(--neutral);
+    min-width: 0;
+}
+
+.queue-item:hover {
+    border-color: var(--line);
+    background: var(--bg-2);
+    transform: translateY(-1px);
+}
+
+.queue-item.danger { border-inline-start-color: var(--danger); }
+.queue-item.warn { border-inline-start-color: var(--warn); }
+.queue-item.info { border-inline-start-color: var(--info); }
+
+.queue-item .qn {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    flex-shrink: 0;
+}
+
+.queue-item.danger .qn { color: var(--danger-ink); }
+.queue-item.warn .qn { color: var(--warn-ink); }
+
+.queue-item .qbody { min-width: 0; }
+
+.queue-item .ql {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.queue-item .qd {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.35;
+}
+
+/* The all-clear. A dashboard that cannot say "nothing needs you" is a dashboard
+   that always looks the same. */
+.queue-clear {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: var(--r-md);
+    background: var(--ok-bg);
+    border: 1px solid color-mix(in srgb, var(--ok) 25%, transparent);
+    color: var(--ok-ink);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.queue-clear svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------
+   2) TREND CARD
+   Extends `.kpi`: the same tile, plus the measured series and the
+   change behind the figure.
+   ------------------------------------------------------------- */
+.kpi .kpi-figure {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.kpi .kpi-figure .kpi-val {
+    margin-bottom: 0;
+}
+
+/* The sparkline sits on the baseline of the figure, not above it — the eye reads
+   number-then-shape without moving up. */
+.kpi-spark {
+    flex-shrink: 0;
+    width: 88px;
+    height: 26px;
+    opacity: 0.9;
+}
+
+/* Delta chip. `good` / `bad` are resolved from polarity + sign by the component;
+   the CSS never assumes "up is green". */
+.kpi-trend.good {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+}
+
+.kpi-trend.bad {
+    background: var(--danger-bg);
+    color: var(--danger-ink);
+}
+
+.kpi-trend.flat {
+    background: var(--bg-2);
+    color: var(--muted);
+}
+
+.kpi-trend svg {
+    width: 11px;
+    height: 11px;
+}
+
+/* The supporting line: the denominator, the worst case, the span measured. This is
+   where a figure becomes a sentence someone can act on. */
+.kpi-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.kpi-foot .sep {
+    color: var(--line);
+}
+
+.kpi-foot .strong {
+    color: var(--ink-soft);
+    font-weight: 600;
+}
+
+/* -------------------------------------------------------------
+   3) PORTFOLIO STATUS BAR
+   Three counts in three tiles cannot show proportion. One bar can.
+   ------------------------------------------------------------- */
+.status-bar-card {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-lg);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.status-bar-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.status-bar-head .sb-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.status-bar-head .sb-total {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.status-track {
+    display: flex;
+    height: 10px;
+    border-radius: var(--r-pill);
+    overflow: hidden;
+    background: var(--bg-2);
+}
+
+.status-track > a,
+.status-track > span {
+    display: block;
+    height: 100%;
+    transition: filter var(--t-fast);
+    min-width: 3px;
+}
+
+.status-track > a:hover {
+    filter: brightness(1.12);
+}
+
+.status-seg-active { background: var(--ok); }
+.status-seg-suspended { background: var(--danger); }
+.status-seg-archived { background: var(--neutral); }
+
+.status-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 11px;
+}
+
+.status-legend a,
+.status-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-decoration: none;
+}
+
+.status-legend a:hover {
+    color: var(--ink);
+}
+
+.status-legend .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.status-legend .n {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.status-legend .pct {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* -------------------------------------------------------------
+   4) HEALTH TABLE EXTRAS
+   Cells the portfolio table needs that the base data table has no
+   opinion about.
+   ------------------------------------------------------------- */
+.cell-spark {
+    display: block;
+    width: 74px;
+    height: 22px;
+    opacity: 0.85;
+}
+
+/* A count that is zero should not shout. Only the non-zero one is ink. */
+.cell-count {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.cell-count.zero {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.cell-count.bad {
+    color: var(--danger-ink);
+}
+
+.cell-muted {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+/* Closure rate: the figure plus the bar it describes. A percentage on its own makes the reader
+   compare numbers across rows; the bar lets them compare shapes down a column. */
+.cell-rate {
+    min-width: 62px;
+}
+
+.cell-rate .rv {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.cell-rate .rt {
+    display: block;
+    height: 4px;
+    margin-top: 5px;
+    border-radius: var(--r-pill);
+    background: var(--bg-2);
+    overflow: hidden;
+}
+
+.cell-rate .rt > span {
+    display: block;
+    height: 100%;
+    border-radius: var(--r-pill);
+    background: var(--ok);
+}
+
+/* A rate that is not yet meaningful — no findings recorded — must not draw an empty bar that
+   reads as "0% closed". */
+.cell-rate.none .rv {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* The portfolio totals row. Sums are the reason a full-width table beats a list: the reader
+   gets the per-client detail and the whole-portfolio figure in the same glance. */
+.data-table tfoot td {
+    padding: 11px 16px;
+    border-top: 2px solid var(--line-soft);
+    background: var(--bg);
+    font-size: 12px;
+    color: var(--ink-soft);
+    vertical-align: middle;
+}
+
+.data-table tfoot .tf-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.data-table tfoot .tf-value {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.data-table tfoot .tf-value.zero {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.data-table tfoot .tf-value.bad {
+    color: var(--danger-ink);
+}
+
+/* -------------------------------------------------------------
+   4e) RESPONSIVE TABLE COLUMNS
+   A wide table can either scroll sideways or shed its least
+   important columns. Scrolling turns a scannable list into one
+   you have to drag, so the Console sheds instead — the dropped
+   facts are all one click away on the organization's profile,
+   and `.table-scroll` is still the last-resort fallback below
+   the narrowest breakpoint.
+
+   Priority, highest first: who · account state · work outstanding
+   · everything else.
+   ------------------------------------------------------------- */
+@media (max-width: 1599px) {
+    .data-table .col-wide {
+        display: none;
+    }
+}
+
+@media (max-width: 1329px) {
+    .data-table .col-mid {
+        display: none;
+    }
+}
+
+/* -------------------------------------------------------------
+   4e2) PAGINATOR
+   The footer under a panel that is a window onto something
+   larger. Absent entirely when everything fits.
+   ------------------------------------------------------------- */
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 11px 16px;
+    border-top: 1px solid var(--line-soft);
+    background: var(--bg);
+}
+
+/* Inside a card body the bar has no edge to sit against, so it keeps the body's rhythm
+   instead of pretending to be a table footer. */
+.card-body > .pager {
+    margin: 12px -22px -22px;
+    border-bottom-left-radius: var(--r-xl);
+    border-bottom-right-radius: var(--r-xl);
+}
+
+.pg-range {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.pg-range b {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+.pg-side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pg-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pg-btn {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-sm);
+    background: var(--card);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all var(--t-fast);
+}
+
+.pg-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.pg-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.pg-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.pg-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* The chevrons point at the previous and next item in reading order, so they mirror in RTL. */
+[dir='rtl'] .pg-btn svg {
+    transform: scaleX(-1);
+}
+
+.pg-page {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    min-width: 40px;
+    text-align: center;
+}
+
+/* -------------------------------------------------------------
+   4f) AREA CHART
+   The correct shape for a running total: a fill shows the level
+   at every point, so a flat stretch reads as flat rather than
+   as missing data.
+   ------------------------------------------------------------- */
+.area-chart {
+    min-width: 0;
+}
+
+.area-plot {
+    position: relative;
+}
+
+.area-plot svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* The scale, stated rather than inferred from the shape. Sits inside the plot so it costs no
+   vertical space, and is unclickable so it never intercepts a pointer. */
+.area-max,
+.area-min {
+    position: absolute;
+    inset-inline-start: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    pointer-events: none;
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    padding: 0 4px;
+    border-radius: 3px;
+}
+
+.area-max {
+    top: -2px;
+}
+
+.area-min {
+    bottom: -2px;
+}
+
+.area-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid var(--line-soft);
+}
+
+.area-labels span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* -------------------------------------------------------------
+   4g) DONUT
+   The hole carries the total, so one object answers both "how is
+   it split" and "how much is there".
+   ------------------------------------------------------------- */
+.donut {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.donut > svg {
+    flex-shrink: 0;
+}
+
+.donut-value {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 800;
+    fill: var(--ink);
+    letter-spacing: -0.03em;
+}
+
+.donut-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    fill: var(--muted);
+}
+
+.donut-legend {
+    flex: 1;
+    min-width: 168px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.dl-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.dl-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.dl-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dl-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dl-hint {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 1px;
+}
+
+.dl-value {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.dl-value .n {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.dl-value .p {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 34px;
+    text-align: end;
+}
+
+/* -------------------------------------------------------------
+   4h) FIVE-UP KPI BAND
+   Four is the default; the Console runs five because adoption
+   (users) asks a different question from client count.
+   ------------------------------------------------------------- */
+@media (min-width: 1281px) {
+    .kpi-grid.five {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* A chart given a column of its own rather than a strip at the bottom of a card. */
+.chart-tall .chart-bars {
+    height: 300px;
+}
+
+@media (max-width: 1180px) {
+    .chart-tall .chart-bars {
+        height: 220px;
+    }
+}
+
+/* A qualifier that belongs to the line above it rather than to a column of its own —
+   "acme · in setup". Quieter than a status pill on purpose: it is context, not state. */
+.inline-flag {
+    margin-inline-start: 8px;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--warn-ink);
+    background: var(--warn-bg);
+    border-radius: var(--r-sm);
+    padding: 1px 6px;
+    white-space: nowrap;
+}
+
+/* -------------------------------------------------------------
+   4b) QUICK ACTIONS
+   Things you START. Wider than tall, so five fit on one line
+   without becoming five more cards to read.
+   ------------------------------------------------------------- */
+.action-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.action-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-md);
+    text-decoration: none;
+    color: inherit;
+    text-align: start;
+    font: inherit;
+    cursor: pointer;
+    transition: all var(--t-fast);
+    min-width: 0;
+}
+
+.action-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -12px rgba(12, 35, 64, 0.35);
+}
+
+.action-card:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.action-card .ac-body {
+    min-width: 0;
+}
+
+.action-card .ac-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.action-card .ac-hint {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+/* -------------------------------------------------------------
+   4c) STAGE ROWS (onboarding snapshot)
+   ------------------------------------------------------------- */
+.stage-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stage-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    color: inherit;
+    transition: background var(--t-fast);
+}
+
+.stage-row:hover {
+    background: var(--bg-2);
+}
+
+.stage-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.stage-label {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    width: 108px;
+    flex-shrink: 0;
+}
+
+.stage-track {
+    flex: 1;
+    height: 6px;
+    border-radius: var(--r-pill);
+    background: var(--bg-2);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.stage-track > span {
+    display: block;
+    height: 100%;
+    border-radius: var(--r-pill);
+}
+
+.stage-count {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 20px;
+    text-align: end;
+    flex-shrink: 0;
+}
+
+.stage-count.zero {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* -------------------------------------------------------------
+   4d) CONSULTANT LOAD
+   ------------------------------------------------------------- */
+.load-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.load-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 8px;
+    border-radius: var(--r-sm);
+    text-decoration: none;
+    color: inherit;
+    transition: background var(--t-fast);
+    min-width: 0;
+}
+
+.load-row:hover {
+    background: var(--bg-2);
+}
+
+.load-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--bg-3);
+    color: var(--ink-soft);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    text-transform: uppercase;
+}
+
+.load-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.load-name {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.load-track {
+    display: block;
+    height: 5px;
+    margin-top: 5px;
+    border-radius: var(--r-pill);
+    background: var(--bg-2);
+    overflow: hidden;
+}
+
+.load-track > span {
+    display: block;
+    height: 100%;
+    background: var(--primary);
+    border-radius: var(--r-pill);
+}
+
+.load-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.load-meta .n {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.load-meta .u {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* A within-card empty state — the full `.empty-state` is 70px of padding and far too
+   loud inside a third-width card. */
+.empty-inline {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px;
+    border: 1px dashed var(--line);
+    border-radius: var(--r-md);
+    color: var(--muted);
+}
+
+.empty-inline svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.empty-inline .ei-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+.empty-inline .ei-sub {
+    font-size: 11.5px;
+    margin-top: 2px;
+}
+
+/* -------------------------------------------------------------
+   5) ACTIVITY FEED
+   A compact stream — the reader is scanning who did what, not
+   reading prose.
+   ------------------------------------------------------------- */
+.feed {
+    display: flex;
+    flex-direction: column;
+}
+
+.feed-row {
+    display: flex;
+    gap: 11px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.feed-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.feed-row:first-child {
+    padding-top: 0;
+}
+
+.feed-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--neutral);
+    flex-shrink: 0;
+    margin-top: 6px;
+}
+
+.feed-dot.ok { background: var(--ok); }
+.feed-dot.warn { background: var(--warn); }
+.feed-dot.danger { background: var(--danger); }
+.feed-dot.info { background: var(--info); }
+
+.feed-body {
+    min-width: 0;
+    flex: 1;
+}
+
+.feed-body .fa {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.feed-body .ft {
+    color: var(--ink-soft);
+}
+
+.feed-body a.ft:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.feed-time {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* "×4" — a run of identical events collapsed into one row. */
+.feed-repeat {
+    margin-inline-start: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg-2);
+    border-radius: var(--r-pill);
+    padding: 1px 6px;
+    white-space: nowrap;
+}
+
+/* -------------------------------------------------------------
+   5b) THREE-UP SUPPORTING ROW
+   Onboarding · Coverage · Systems. Collapses to two, then one.
+   ------------------------------------------------------------- */
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 16px;
+}
+
+.support-grid > * {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* -------------------------------------------------------------
+   6) ONBOARDING PIPELINE
+   The one Console page that is deliberately not a table: the
+   question is "where is everyone stuck", which is a shape, not a
+   list.
+   ------------------------------------------------------------- */
+.pipeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+@media (max-width: 1180px) {
+    .pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .pipeline {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.pipe-col {
+    background: var(--bg-2);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-lg);
+    padding: 12px;
+    min-width: 0;
+}
+
+.pipe-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.pipe-head .pt {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+}
+
+.pipe-head .pc {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-pill);
+    padding: 1px 8px;
+    margin-inline-start: auto;
+}
+
+.pipe-head .pdot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.pipe-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 11px;
+    min-height: 2.9em;
+}
+
+.pipe-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pipe-card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-md);
+    padding: 11px 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--t-fast);
+    min-width: 0;
+}
+
+.pipe-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -10px rgba(12, 35, 64, 0.25);
+}
+
+/* Stalled is the whole point of the page — it gets the only strong treatment. */
+.pipe-card.stalled {
+    border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+    background: linear-gradient(180deg, var(--warn-bg) 0%, var(--card) 55%);
+}
+
+.pipe-card .pn {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pipe-card .pslug {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pipe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--line-soft);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.pipe-meta .m {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pipe-meta .m svg {
+    width: 12px;
+    height: 12px;
+}
+
+.pipe-meta .m.warn {
+    color: var(--warn-ink);
+    font-weight: 700;
+}
+
+.pipe-empty {
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    padding: 18px 8px;
+    border: 1px dashed var(--line);
+    border-radius: var(--r-md);
+    line-height: 1.5;
+}
+
+/* -------------------------------------------------------------
+   7) SIDEBAR — "SOON" AFFORDANCE + SCOPE NOTE
+   A planned destination is listed so the shape of the product is
+   visible, but it is a <span>, not a <Link>: it cannot be clicked,
+   it cannot be focused, and screen readers are told it is
+   unavailable.
+   ------------------------------------------------------------- */
+.nav-item.soon {
+    cursor: default;
+    color: var(--muted);
+    opacity: 0.72;
+}
+
+.nav-item.soon:hover {
+    background: transparent;
+    color: var(--muted);
+}
+
+.nav-soon {
+    margin-inline-start: auto;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--bg-3);
+    border-radius: var(--r-pill);
+    padding: 2px 6px;
+    flex-shrink: 0;
+}
+
+/* A neutral count. `.nav-count` is red and reserved for work that is genuinely
+   overdue; a plain "how many are there" must not look like an alarm. */
+.nav-tally {
+    margin-inline-start: auto;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.nav-item.active .nav-tally {
+    color: color-mix(in srgb, var(--card) 80%, transparent);
+}
+
+.sidebar-scope {
+    margin: 0 10px 12px;
+    padding: 8px 11px;
+    border-radius: var(--r-md);
+    background: var(--bg-2);
+    border: 1px solid var(--line-soft);
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.sidebar-scope strong {
+    color: var(--ink-soft);
+    font-weight: 700;
+}
+
+/* -------------------------------------------------------------
+   8) SIDEBAR USER MENU
+   The footer card implied a menu (it had a chevron) and opened
+   nothing. It opens now.
+   ------------------------------------------------------------- */
+/* `.user-menu` itself (the popover shell) lives in qms-bridge.css: it has to beat the Tailwind
+   utilities the shared DropdownMenuContent emits, and only the unlayered bridge can. */
+.user-menu-head {
+    padding: 8px 10px 10px;
+    border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 5px;
+}
+
+.user-menu-head .n {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.user-menu-head .e {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-align: start;
+    cursor: pointer;
+    transition: all var(--t-fast);
+}
+
+.user-menu-item:hover:not(:disabled) {
+    background: var(--bg-2);
+    color: var(--ink);
+}
+
+.user-menu-item:disabled {
+    cursor: default;
+    color: var(--muted);
+    opacity: 0.75;
+}
+
+.user-menu-item svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.user-menu-item.danger:hover:not(:disabled) {
+    background: var(--danger-bg);
+    color: var(--danger-ink);
+}
+
+/* -------------------------------------------------------------
+   9) SECTION HEADING
+   A lightweight divider for the parts of a long page that are not
+   cards. Cheaper than wrapping everything in another card.
+   ------------------------------------------------------------- */
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 4px 0 12px;
+}
+
+.section-head .sh-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+.section-head .sh-sub {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* A chip that is a tab for data that has not accrued yet. The design sheet has no disabled
+   state for `.chip`; without one it keeps its hover affordance and looks clickable. */
+.chip:disabled {
+    cursor: default;
+    opacity: 0.5;
+    color: var(--muted);
+}
+
+.chip:disabled:hover {
+    border-color: var(--line-soft);
+    color: var(--muted);
+}
+
+/* -------------------------------------------------------------
+   10) DASHBOARD SPLIT
+   Two thirds of portfolio detail, one third of triage. Not a 50/50
+   grid-2: the table is the content and the rail supports it.
+   ------------------------------------------------------------- */
+.split-main {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 1180px) {
+    .split-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* `.card` carries its own 20px bottom margin, which inside a gapped grid or flex column stacks
+   on top of the gap and makes the two columns drift out of alignment. The layout owns the
+   spacing here, so the card's margin is dropped rather than patched per page with an inline
+   style. Also applied to `.stack`, which had the same latent double-spacing. */
+.split-main > *,
+.split-main .stack > .card,
+.stack > .card {
+    margin-bottom: 0;
+}
+
+/* -------------------------------------------------------------
+   COVERAGE BAND
+   The served / drifting / unassigned split, on the same track as
+   the portfolio status bar — one distribution, not three counts.
+   ------------------------------------------------------------- */
+.cov-seg-covered   { background: var(--ok); }
+.cov-seg-at_risk   { background: var(--warn); }
+.cov-seg-uncovered { background: var(--danger); }
+
+.status-legend .cov-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.cov-dot-covered   { background: var(--ok); }
+.cov-dot-at_risk   { background: var(--warn); }
+.cov-dot-uncovered { background: var(--danger); }
+
+/* -------------------------------------------------------------
+   12) SYSTEM HEALTH
+   The verdict band across the top of /health. Four one-line
+   answers — is the data fresh, are jobs running, what is it
+   costing, are the seats real — before any detail.
+
+   Deliberately NOT `.kpi`: a KPI tile is a measurement with a
+   direction, and three of these four are states rather than
+   quantities. The tile leads with its state, not its figure.
+   ------------------------------------------------------------- */
+.health-band {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.health-signal {
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    /* The state lives in a full-height edge rather than a tinted card: four tinted cards in a row
+       is a traffic light nobody can read, and the edge survives at a glance from across a desk. */
+    border-inline-start: 3px solid var(--neutral);
+    border-radius: var(--r-lg);
+    box-shadow: var(--sh-card);
+    padding: 14px 16px;
+    min-width: 0;
+}
+
+.health-signal.is-ok    { border-inline-start-color: var(--ok); }
+.health-signal.is-warn  { border-inline-start-color: var(--warn); }
+.health-signal.is-down  { border-inline-start-color: var(--danger); }
+.health-signal.is-info  { border-inline-start-color: var(--info); }
+.health-signal.is-idle  { border-inline-start-color: var(--neutral); }
+
+.health-signal .hs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.health-signal .hs-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* The state as a word as well as a colour — §28: never communicate a critical state by colour
+   alone. This is the text a screen reader and a monochrome display both get. */
+.health-signal .hs-state {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 2px 8px;
+    border-radius: var(--r-pill);
+    background: var(--bg-2);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.health-signal.is-ok   .hs-state { background: var(--ok-bg);     color: var(--ok-ink); }
+.health-signal.is-warn .hs-state { background: var(--warn-bg);   color: var(--warn-ink); }
+.health-signal.is-down .hs-state { background: var(--danger-bg); color: var(--danger-ink); }
+.health-signal.is-info .hs-state { background: var(--info-bg);   color: var(--info-ink); }
+
+.health-signal .hs-figure {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.health-signal .hs-detail {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+/* A figure stated without a verdict — evidence storage, whose growth is a client using the
+   product as much as it is a cost. The page will not colour it either way. */
+.health-figure {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.health-figure .hf-value {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1;
+}
+
+.health-figure .hf-change {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+/* A key/value strip for the facts a panel needs to state but that are not worth a table. */
+.health-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px 18px;
+    padding: 12px 0 4px;
+}
+
+.health-facts > div { min-width: 0; }
+
+.health-facts dt {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 3px;
+}
+
+.health-facts dd {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.health-facts dd.is-muted { color: var(--muted); font-weight: 600; }
+
+/* The exception line under a grouped failure. Monospace because it is a class name and a
+   message, and it must not wrap into an unreadable ribbon. */
+.health-trace {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--muted);
+    background: var(--bg-2);
+    border-radius: var(--r-sm);
+    padding: 7px 9px;
+    margin-top: 6px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* A `.list-link` row that is NOT a destination. `.list-link:hover` lifts and outlines the row,
+   which reads as "this opens something" — on System health a grouped job failure has nowhere to
+   go, and a row that invites a click and then does nothing is worse than a plain one. Same layout,
+   no affordance. */
+.list-static:hover {
+    background: transparent;
+    border-color: transparent;
+    transform: none;
+}
+
+/* A single trend card that keeps the KPI band's proportions instead of stretching to four
+   columns' width. `.kpi-grid` is `repeat(4, 1fr)`; this is the one-up case. */
+.kpi-grid.one {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* -------------------------------------------------------------
+   13) ORGANIZATIONS — MARK, CARD GRID, VIEW TOGGLE
+   The index answers two questions with one dataset: "compare these
+   clients on a column" (table) and "show me the portfolio" (tiles).
+
+   NOT `.org-card`: that class already exists in qms-extras.css (the
+   ported mockup sheet, do-not-edit) and the Consultation index uses it.
+   Both files sit in the `components` layer and qms-console is imported
+   second, so redefining it here silently restyled a page this work never
+   touched. Namespaced as `.org-tile` instead.
+   ------------------------------------------------------------- */
+
+/* An organization's mark.
+   ------------------------------------------------------------------
+   A **rounded square**, not the circle `.cell-avatar` defaults to. A circle is right for a person:
+   faces and monograms are round-ish and centre well. A company logo is neither — it is usually a
+   wide wordmark on a transparent background, and `contain`-ing a wide image inside a circle wastes
+   the four corners, so the mark ends up rendered at roughly 60% of the space it was given and
+   reads as a small smudge in a big ring. A rounded square gives a wide logo its full width and a
+   square logo its full height, and it is the convention every enterprise console uses to separate
+   an organization from a person.
+
+   The monogram fallback uses the same shape on purpose: mixing circles and squares down one list
+   reads as two kinds of thing, when it is only "this one has uploaded a logo and this one has
+   not". */
+.org-avatar {
+    border-radius: var(--r-md);
+}
+
+/* The plate behind a logo.
+
+   Nearly-white rather than pure white, with a hairline border: a logo saved as a white wordmark on
+   transparency is invisible on pure white, and a logo saved on a white *background* shows a hard
+   square edge against anything darker. A very light neutral is the only single choice that keeps
+   both legible without inspecting the pixels, and the border gives the plate a defined edge either
+   way. `overflow: hidden` clips a logo that ships with its own baked-in square corners. */
+.org-avatar.has-logo {
+    background: #fdfdfe;
+    border: 1px solid var(--line-soft);
+    overflow: hidden;
+}
+
+/* `contain`, never `cover` — cropping a wordmark cuts the client's name in half. The padding is a
+   percentage so it scales with the size variant instead of eating a fixed 3px out of a 36px tile
+   and almost nothing out of a 56px one. */
+.org-avatar.has-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 9%;
+    /* A logo with intrinsic dimensions smaller than the tile would otherwise render at its native
+       size and float in the middle; this makes it fill the box in both directions. */
+    display: block;
+}
+
+/* Three sizes: a table row, a card, a profile header. */
+.org-avatar.md {
+    width: 44px;
+    height: 44px;
+    font-size: 14.5px;
+    border-radius: 11px;
+}
+
+.org-avatar.lg {
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+    border-radius: 14px;
+}
+
+/* The account-state dot sits on the corner of a square, so it needs pulling in from the rounded
+   edge — on a circle the default -1px inset lands on the curve and looks deliberate; on a
+   rounded square it floats off the corner. */
+.org-avatar::after {
+    inset-inline-end: 0;
+    bottom: 0;
+}
+
+/* Auto-fit rather than a fixed column count: the Console is used on very wide desktop displays,
+   and a 3-up grid frozen at any width leaves a third of a 2560px screen empty. */
+.org-tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.org-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-lg);
+    box-shadow: var(--sh-card);
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--t-fast);
+}
+
+.org-tile:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* A suspended or archived client stays legible but stops competing with the live ones. */
+.org-tile.is-dim { opacity: 0.72; }
+.org-tile.is-dim:hover { opacity: 1; }
+
+.org-tile .ot-head { display: flex; align-items: center; gap: 11px; }
+.org-tile .ot-id { flex: 1; min-width: 0; }
+
+.org-tile .ot-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.org-tile .ot-slug { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.org-tile .ot-systems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 22px;
+}
+
+.org-tile .ot-none { font-size: 11.5px; color: var(--muted); }
+
+/* Four figures on one baseline. The grid is fixed at 4 so cards in a row align with each other —
+   an auto grid would put "Closure" in a different place on every card. */
+.org-tile .ot-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.org-tile .ot-stats > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.org-tile .ots-value {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+}
+
+.org-tile .ots-value.is-warn { color: var(--warn-ink); }
+.org-tile .ots-value.is-danger { color: var(--danger-ink); }
+
+.org-tile .ots-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.org-tile .ot-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+    min-width: 0;
+}
+
+.org-tile .ot-consultants,
+.org-tile .ot-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.org-tile .ot-consultants svg,
+.org-tile .ot-flag svg { width: 13px; height: 13px; flex-shrink: 0; }
+.org-tile .ot-flag.is-warn { color: var(--warn-ink); font-weight: 600; }
+.org-tile .ot-consultants .is-muted { color: var(--muted); font-style: italic; }
+.org-tile .ot-when { flex-shrink: 0; }
+
+/* Table / cards. A segmented control, not two buttons — see the ViewToggle docblock for why it
+   is a real radiogroup. */
+.view-toggle {
+    display: inline-flex;
+    background: var(--bg-2);
+    border-radius: var(--r-md);
+    padding: 3px;
+    gap: 2px;
+}
+
+.view-toggle button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all var(--t-fast);
+}
+
+.view-toggle button svg { width: 14px; height: 14px; }
+.view-toggle button:hover { color: var(--ink); }
+
+.view-toggle button.is-on {
+    background: var(--card);
+    color: var(--primary);
+    box-shadow: var(--sh-card);
+}
+
+/* A figure that has crossed a threshold, inside a `.num` cell. */
+.data-table .num.is-danger { color: var(--danger-ink); font-weight: 700; }
+
+/* The mark on the organization profile, with its controls beneath.
+
+   A fixed-width column, not a free-flowing row: the identity line beside it has to keep its own
+   baseline, and letting the controls set the block's width pushed the client's name off-centre
+   against a column that changed size depending on whether a logo existed. */
+.org-logo-edit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: 104px;
+    flex-shrink: 0;
+}
+
+.org-logo-edit .ole-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.org-logo-edit .ole-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-sm);
+    background: var(--card);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--t-fast);
+}
+
+.org-logo-edit .ole-btn:hover { border-color: var(--primary); color: var(--primary); }
+.org-logo-edit .ole-btn.is-danger { padding: 3px 6px; }
+.org-logo-edit .ole-btn.is-danger:hover { border-color: var(--danger); color: var(--danger-ink); }
+.org-logo-edit .ole-btn svg { width: 11px; height: 11px; }
+
+/* A label wrapping a disabled input still looks clickable, so the state is painted explicitly. */
+.org-logo-edit .ole-btn:has(input:disabled),
+.org-logo-edit .ole-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* The label is the control, so the focus ring has to come from the input inside it. */
+.org-logo-edit .ole-btn:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Only a rejection appears here — the constraints live in the control's tooltip, because a
+   permanent format-and-size caption under every organization profile is an explanation of
+   something that explains itself (rule 15). Absolutely positioned so an error does not resize
+   the identity card and shift the page under the reader. */
+.org-logo-edit .ole-hint.is-error {
+    font-size: 10.5px;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--danger-ink);
+    font-weight: 600;
+}
+
+/* The onboarding pipeline card's identity row: mark beside name and subdomain. */
+.pipe-card .pipe-id {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}

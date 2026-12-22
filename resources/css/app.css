@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+/*
+ * Self-hosted variable fonts — no Google Fonts CDN.
+ * IBM Plex Sans (body) is the Latin sibling of the mockups' IBM Plex Sans Arabic;
+ * Readex Pro (display/numerals) and JetBrains Mono (data) carry over unchanged.
+ */
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource-variable/readex-pro';
+@import '@fontsource-variable/jetbrains-mono';
+
+@source '../**/*.blade.php';
+@source '../**/*.tsx';
+
+/*
+ * The design system, imported into Tailwind's `components` layer so the cascade
+ * stays predictable: design classes beat Tailwind's preflight, and Tailwind
+ * utilities still beat design classes. (Unlayered CSS would beat utilities,
+ * making `className="card mb-0"` silently ignore `mb-0`.)
+ */
+@import './design-system.css' layer(components);
+@import './qms-extras.css' layer(components);
+@import './qms-auth.css' layer(components);
+@import './qms-console.css' layer(components);
+
+/* Brand palette, Tailwind token bridge and a11y patches — unlayered, so it wins. */
+@import './qms-bridge.css';
+
+/*
+ * Overlay enter/exit animations for the Radix primitives still in use — fast and
+ * purposeful, none above ~250ms (Design §8.2). Defined as utilities so the
+ * data-[state] variants can target them.
+ */
+@keyframes qms-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+@keyframes qms-fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+@keyframes qms-zoom-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@keyframes qms-zoom-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+@keyframes qms-slide-in-right {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+@keyframes qms-slide-out-right {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@utility animate-overlay-in {
+    animation: qms-fade-in 200ms ease-out;
+}
+@utility animate-overlay-out {
+    animation: qms-fade-out 200ms ease-out;
+}
+@utility animate-content-in {
+    animation: qms-zoom-in 200ms ease-out;
+}
+@utility animate-content-out {
+    animation: qms-zoom-out 200ms ease-out;
+}
+@utility animate-sheet-in {
+    animation: qms-slide-in-right 250ms ease-out;
+}
+@utility animate-sheet-out {
+    animation: qms-slide-out-right 250ms ease-out;
+}
+
+/*
+ * Restrained content entrance — a subtle fade + 6px rise, ≤200ms. The design system's
+ * `.fade-up` is the converted-page equivalent; this stays for pages not yet ported.
+ */
+@keyframes qms-enter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@utility animate-enter {
+    animation: qms-enter 200ms ease-out both;
+}
+
+/*
+ * Interactive-surface affordance for pages not yet ported to `.kpi` / `.list-link`
+ * (which carry their own hover). Retokenised onto the design palette.
+ */
+@utility card-interactive {
+    transition:
+        transform 180ms ease-out,
+        box-shadow 180ms ease-out,
+        border-color 180ms ease-out;
+
+    &:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary);
+        box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- QMS monogram. Literal brand hex (orange #f36f16, navy #1b294b): a standalone
+       asset can't read the app's CSS tokens. Keep in sync with QmsMark in Logo.tsx. -->
+  <circle cx="14.5" cy="14.5" r="10" fill="none" stroke="#f36f16" stroke-width="5"/>
+  <path d="M17.5 17.5 L27 27" fill="none" stroke="#1b294b" stroke-width="5" stroke-linecap="round"/>
+</svg>

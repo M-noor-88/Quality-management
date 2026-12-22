@@ -1,0 +1,100 @@
+/* =============================================================
+   QMS — PRE-LOGIN SCREENS
+   The handful of classes the mockups define per-page rather than in the shared
+   sheet: the floating top bar (01/12/39/40), the marketing KPI strip on the
+   split sign-in (01), and the standalone status card (39/40).
+   Ported from designs/01_console_login.html + 39_no_access.html.
+   ============================================================= */
+
+/* Floating bar over a standalone screen — brand/theme on one side, escape hatch on the other. */
+.topbar {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 26px;
+  z-index: 5;
+}
+
+/* Which workspace this screen belongs to — the subdomain, stated as data (12). */
+.org-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  direction: ltr;
+}
+
+/* Centred single-column shell (workspace sign-in, 403, 404). */
+.solo-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+}
+
+/* Proof strip on the split sign-in's brand panel — three live figures. */
+.auth-side .kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+.auth-side .ks {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 14px;
+}
+.auth-side .ks .v {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+  direction: ltr;
+}
+.auth-side .ks .l {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Status screens (403 / 404). */
+.status-card {
+  width: 100%;
+  max-width: 540px;
+  text-align: center;
+}
+.status-code {
+  font-family: var(--font-mono);
+  font-size: 58px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.status-ic {
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+}
+.status-ic svg {
+  width: 26px;
+  height: 26px;
+}
