@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/Inertia-2-9553E9?logo=inertia&logoColor=white" alt="Inertia">
   <img src="https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind">
   <img src="https://img.shields.io/badge/PostgreSQL-schema_per_tenant-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/Redis-cache_·_queue_·_sessions-DC382D?logo=redis&logoColor=white" alt="Redis">
   <img src="https://img.shields.io/badge/Built_with-Claude_Code-1B294B" alt="Built with Claude Code">
 </p>
 
@@ -68,8 +69,8 @@ Those answers usually live in spreadsheets, and every organization measures diff
 | **Data** | `search_path` points only at the tenant's schema. There is no `tenant_id` column to forget in a `WHERE` clause |
 | **Routing** | Console routes are bound to the central domains, so a tenant subdomain can never match them |
 | **Identity** | Two separate guards, `platform` and `web`, with different tables. An account in one organization does not exist in another |
-| **Cache** | Every cache call is tagged with the tenant |
-| **Queue** | The tenant is stored in the job payload and restored before the job runs |
+| **Cache** | Redis, with every cache call tagged with the tenant |
+| **Queue** | Jobs run on Redis. The tenant is stored in the job payload and restored before the job runs |
 | **Files** | Evidence is stored under a per-tenant prefix and served only through temporary signed URLs |
 | **Lifecycle** | Suspending an organization blocks its whole workspace with a `403`; its data stays intact |
 
@@ -113,7 +114,7 @@ Those answers usually live in spreadsheets, and every organization measures diff
 
 ## 🏗️ Architecture
 
-A modular monolith: each module in `app/Modules` owns its models, actions, policies, controllers and events.
+A modular monolith: each module in `app/Modules` owns its models, actions, policies, controllers and events. PostgreSQL holds the data; Redis backs the cache, the queue and user sessions.
 
 <p align="center">
   <img src="docs/diagrams/architecture.svg" alt="Architecture: React pages call a Laravel modular monolith where tenancy and access run first, then eight domain modules, shared notifications and audit, over PostgreSQL, Redis and evidence storage" width="100%">
